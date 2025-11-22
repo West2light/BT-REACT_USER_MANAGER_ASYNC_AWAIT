@@ -6,7 +6,15 @@ export default defineConfig({
   plugins: [
     react({
       babel: {
-        plugins: [['babel-plugin-react-compiler']],
+        plugins: [
+          [
+            'babel-plugin-react-compiler',
+            {
+              // Allow setState in useEffect for form sync patterns
+              runtimeModule: 'react-compiler-runtime',
+            },
+          ],
+        ],
       },
     }),
   ],
